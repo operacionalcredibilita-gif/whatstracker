@@ -1,0 +1,844 @@
+!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CelularTracker</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    :root {
+      --g:    #C9A84C;
+      --g2:   #E8C96D;
+      --g3:   #8A6B20;
+      --g4:   #3A2D0A;
+      --blk:  #0D0D0D;
+      --blk2: #141414;
+      --blk3: #1C1C1C;
+      --blk4: #242424;
+      --blk5: #2E2E2E;
+      --txt:  #F0EAD6;
+      --txt2: #A08850;
+      --txt3: #5A4A20;
+      --brd:  #2E2410;
+      --brd2: #4A3820;
+      --red-bg: #2A0A0A;
+      --red-txt: #E08080;
+      --grn-bg: #0A2010;
+      --grn-txt: #60C080;
+      --blu-bg: #0A1828;
+      --blu-txt: #70A8E0;
+    }
+ 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      background: var(--blk);
+      color: var(--txt);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+ 
+    /* ── HEADER ── */
+    header {
+      background: var(--blk2);
+      border-bottom: 1px solid var(--brd2);
+      padding: 0 1.5rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+ 
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+ 
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--g);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+ 
+    .logo-icon i { font-size: 18px; color: var(--blk); }
+ 
+    .logo-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--g);
+      letter-spacing: 0.05em;
+    }
+ 
+    .logo-sub {
+      font-size: 11px;
+      color: var(--txt3);
+      letter-spacing: 0.03em;
+    }
+ 
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blk3);
+      border: 1px solid var(--brd2);
+      border-radius: 24px;
+      padding: 5px 14px 5px 10px;
+      cursor: pointer;
+      transition: border-color .2s;
+    }
+ 
+    .user-chip:hover { border-color: var(--g3); }
+    .user-chip i { font-size: 15px; color: var(--g); }
+    .user-chip span { font-size: 13px; color: var(--txt2); }
+ 
+    /* ── LOGIN ── */
+    #login-view {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 56px);
+      padding: 2rem 1rem;
+    }
+ 
+    .login-card {
+      background: var(--blk2);
+      border: 1px solid var(--brd2);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 360px;
+    }
+ 
+    .login-badge {
+      width: 52px;
+      height: 52px;
+      background: var(--g4);
+      border: 1px solid var(--g3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+    }
+ 
+    .login-badge i { font-size: 24px; color: var(--g); }
+ 
+    .login-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--g);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+ 
+    .login-sub {
+      font-size: 13px;
+      color: var(--txt3);
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+ 
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; color: var(--txt2); margin-bottom: 6px; letter-spacing: 0.03em; }
+ 
+    .field input,
+    .field select {
+      width: 100%;
+      height: 42px;
+      background: var(--blk3);
+      border: 1px solid var(--brd2);
+      border-radius: 10px;
+      color: var(--txt);
+      font-size: 14px;
+      padding: 0 14px;
+      outline: none;
+      transition: border-color .2s;
+    }
+ 
+    .field input:focus,
+    .field select:focus { border-color: var(--g3); }
+ 
+    .field select option { background: var(--blk3); }
+ 
+    .gold-btn {
+      width: 100%;
+      height: 44px;
+      background: var(--g);
+      border: none;
+      border-radius: 10px;
+      color: var(--blk);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      transition: background .2s;
+      letter-spacing: 0.02em;
+    }
+ 
+    .gold-btn:hover { background: var(--g2); }
+ 
+    .login-err {
+      font-size: 12px;
+      color: var(--red-txt);
+      text-align: center;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+ 
+    /* ── MAIN ── */
+    #main-view { display: none; max-width: 860px; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; }
+ 
+    .section-label {
+      font-size: 11px;
+      color: var(--g);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+ 
+    /* ── FORM ── */
+    .form-card {
+      background: var(--blk2);
+      border: 1px solid var(--brd2);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+ 
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+ 
+    .form-grid.triple { grid-template-columns: 1fr 1fr 1fr; }
+ 
+    .f-label { display: block; font-size: 12px; color: var(--txt2); margin-bottom: 6px; }
+ 
+    .f-input,
+    .f-select {
+      width: 100%;
+      height: 40px;
+      background: var(--blk3);
+      border: 1px solid var(--brd);
+      border-radius: 9px;
+      color: var(--txt);
+      font-size: 13px;
+      padding: 0 12px;
+      outline: none;
+      transition: border-color .2s;
+    }
+ 
+    .f-input:focus,
+    .f-select:focus { border-color: var(--g3); }
+ 
+    .f-select option { background: var(--blk3); }
+ 
+    .save-btn {
+      width: 100%;
+      height: 40px;
+      background: var(--g);
+      border: none;
+      border-radius: 9px;
+      color: var(--blk);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background .2s;
+    }
+ 
+    .save-btn:hover { background: var(--g2); }
+ 
+    /* ── STATUS GRID ── */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+ 
+    .girl-card {
+      background: var(--blk2);
+      border: 1px solid var(--brd);
+      border-radius: 14px;
+      padding: 1.1rem;
+      transition: border-color .2s;
+    }
+ 
+    .girl-card.rest { border-color: #5A1818; }
+    .girl-card.ok   { border-color: #1A4A28; }
+ 
+    .girl-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--blk4);
+      border: 1px solid var(--g3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--g);
+      margin-bottom: 10px;
+    }
+ 
+    .girl-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--txt);
+      margin-bottom: 8px;
+    }
+ 
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 20px;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+ 
+    .b-red  { background: var(--red-bg);  color: var(--red-txt); }
+    .b-grn  { background: var(--grn-bg);  color: var(--grn-txt); }
+    .b-gold { background: #1E1600;        color: var(--g); }
+    .b-blu  { background: var(--blu-bg);  color: var(--blu-txt); }
+    .b-gray { background: var(--blk4);    color: var(--txt3); border: 0.5px solid var(--brd2); }
+ 
+    .girl-num { font-size: 12px; color: var(--txt2); margin-top: 6px; }
+    .girl-ts  { font-size: 10px; color: var(--txt3); margin-top: 3px; }
+ 
+    /* ── HISTORY ── */
+    .hist-wrap {
+      background: var(--blk2);
+      border: 1px solid var(--brd);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+ 
+    .hist-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 9px 0;
+      border-bottom: 0.5px solid var(--brd);
+      font-size: 13px;
+    }
+ 
+    .hist-row:last-child { border-bottom: none; }
+ 
+    .hist-name {
+      font-weight: 600;
+      color: var(--g);
+      min-width: 70px;
+    }
+ 
+    .hist-num { color: var(--txt2); }
+    .hist-ts  { font-size: 10px; color: var(--txt3); margin-left: auto; }
+ 
+    .empty-state {
+      font-size: 13px;
+      color: var(--txt3);
+      padding: 0.75rem 0;
+      text-align: center;
+    }
+ 
+    /* ── ADMIN ── */
+    .adm-card {
+      background: var(--blk2);
+      border: 1px solid var(--brd2);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+ 
+    .adm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+ 
+    .adm-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--g);
+    }
+ 
+    .adm-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 0.5px solid var(--brd);
+      font-size: 13px;
+    }
+ 
+    .adm-row:last-child { border-bottom: none; }
+    .adm-name { font-weight: 600; color: var(--txt); min-width: 75px; }
+    .adm-num  { color: var(--txt2); font-size: 12px; }
+ 
+    .del-btn {
+      margin-left: auto;
+      height: 30px;
+      padding: 0 12px;
+      background: var(--red-bg);
+      border: 1px solid #4A1010;
+      border-radius: 7px;
+      color: var(--red-txt);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .2s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+ 
+    .del-btn:hover { background: #3d1010; }
+ 
+    .clear-btn {
+      height: 34px;
+      padding: 0 14px;
+      background: var(--red-bg);
+      border: 1px solid #4A1010;
+      border-radius: 8px;
+      color: var(--red-txt);
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background .2s;
+    }
+ 
+    .clear-btn:hover { background: #3d1010; }
+ 
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--brd);
+      margin: 1.5rem 0;
+    }
+ 
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--blk3);
+      border: 1px solid var(--g3);
+      color: var(--g);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 10px;
+      display: none;
+      z-index: 999;
+      animation: slideUp .25s ease;
+    }
+ 
+    @keyframes slideUp {
+      from { transform: translateY(10px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+ 
+    /* ── DECORATIVE LINE ── */
+    .gold-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--g3), var(--g), var(--g3), transparent);
+      margin-bottom: 1.75rem;
+      border-radius: 2px;
+    }
+ 
+    /* ── RESPONSIVE ── */
+    @media (max-width: 540px) {
+      .form-grid       { grid-template-columns: 1fr; }
+      .form-grid.triple { grid-template-columns: 1fr 1fr; }
+      .status-grid     { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+ 
+  <header>
+    <div class="logo">
+      <div class="logo-icon"><i class="ti ti-device-mobile-off"></i></div>
+      <div>
+        <div class="logo-text">CelularTracker</div>
+        <div class="logo-sub">Painel de restrições</div>
+      </div>
+    </div>
+    <div class="user-chip" id="user-chip" onclick="logout()" style="display:none;" title="Clique para sair">
+      <i class="ti ti-user"></i>
+      <span id="user-label">—</span>
+      <i class="ti ti-logout" style="font-size:13px;"></i>
+    </div>
+  </header>
+ 
+  <!-- LOGIN -->
+  <div id="login-view">
+    <div class="login-card">
+      <div class="login-badge"><i class="ti ti-lock"></i></div>
+      <div class="login-title">Entrar</div>
+      <div class="login-sub">Acesso restrito ao grupo</div>
+ 
+      <div class="field">
+        <label>Usuário</label>
+        <select id="login-user">
+          <option value="">Selecione...</option>
+          <option value="marina">Marina (Admin)</option>
+          <option value="ana">Ana</option>
+          <option value="iohanni">Iohanni</option>
+          <option value="vitoria">Vitoria</option>
+          <option value="isabely">Isabely</option>
+          <option value="keth">Keth</option>
+        </select>
+      </div>
+ 
+      <div class="field">
+        <label>Senha</label>
+        <input type="password" id="login-pass" placeholder="••••••" onkeydown="if(event.key==='Enter') doLogin()">
+      </div>
+ 
+      <button class="gold-btn" onclick="doLogin()">
+        <i class="ti ti-lock-open"></i> Entrar
+      </button>
+      <div class="login-err" id="login-err"></div>
+    </div>
+  </div>
+ 
+  <!-- MAIN -->
+  <div id="main-view">
+    <div class="gold-line"></div>
+ 
+    <!-- Formulário de reporte (usuárias) -->
+    <div id="report-section">
+      <div class="section-label">Novo reporte</div>
+      <div class="form-card">
+        <div class="form-grid">
+          <div>
+            <label class="f-label">Número do celular</label>
+            <input class="f-input" type="text" id="numero" placeholder="(11) 99999-9999">
+          </div>
+          <div>
+            <label class="f-label">Status</label>
+            <select class="f-select" id="status">
+              <option value="restringido">🔴 Restringido</option>
+              <option value="normal">🟢 Normal</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid triple">
+          <div>
+            <label class="f-label">WhatsApp</label>
+            <select class="f-select" id="whats">
+              <option value="pessoal">💬 Pessoal</option>
+              <option value="business">💼 Business</option>
+            </select>
+          </div>
+          <div></div>
+          <div style="display:flex;align-items:flex-end;">
+            <button class="save-btn" onclick="salvar()">
+              <i class="ti ti-device-floppy"></i> Salvar reporte
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Status atual -->
+    <div class="section-label">Status atual</div>
+    <div class="status-grid" id="status-grid"></div>
+ 
+    <div class="divider"></div>
+ 
+    <!-- Histórico -->
+    <div class="section-label">Histórico</div>
+    <div class="hist-wrap" id="hist-wrap">
+      <div class="empty-state">Carregando...</div>
+    </div>
+ 
+    <!-- Admin -->
+    <div id="adm-section" style="display:none;">
+      <div class="divider"></div>
+      <div class="section-label">Painel admin</div>
+      <div class="adm-card">
+        <div class="adm-header">
+          <div class="adm-title">
+            <i class="ti ti-shield-check"></i> Gerenciar reportes
+          </div>
+          <button class="clear-btn" onclick="clearAll()">
+            <i class="ti ti-trash"></i> Limpar tudo
+          </button>
+        </div>
+        <div id="adm-list"></div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="toast" id="toast"></div>
+ 
+  <script>
+    /* ── CONFIGURAÇÃO ── */
+    const USERS = {
+      marina:  { pass: '1014',    role: 'admin', label: 'Marina ★', nome: 'Marina' },
+      ana:     { pass: 'ana',     role: 'user',  label: 'Ana',      nome: 'Ana' },
+      iohanni: { pass: 'iohanni', role: 'user',  label: 'Iohanni',  nome: 'Iohanni' },
+      vitoria: { pass: 'vitoria', role: 'user',  label: 'Vitoria',  nome: 'Vitoria' },
+      isabely: { pass: 'isabely', role: 'user',  label: 'Isabely',  nome: 'Isabely' },
+      keth:    { pass: 'keth',    role: 'user',  label: 'Keth',     nome: 'Keth' },
+    };
+ 
+    const MENINAS = ['Ana', 'Iohanni', 'Vitoria', 'Isabely', 'Keth'];
+    let currentUser = null;
+ 
+    /* ── CHAVES DO BANCO ── */
+    const cKey  = n => 'ct_status_' + n.toLowerCase();
+    const hKey  = () => 'ct_historico';
+ 
+    /* ── LOGIN ── */
+    function doLogin() {
+      const uid  = document.getElementById('login-user').value;
+      const pass = document.getElementById('login-pass').value;
+      const err  = document.getElementById('login-err');
+ 
+      if (!uid) { err.textContent = 'Selecione um usuário.'; return; }
+      const ud = USERS[uid];
+      if (!ud || pass !== ud.pass) { err.textContent = 'Senha incorreta.'; return; }
+ 
+      currentUser = { id: uid, ...ud };
+      err.textContent = '';
+ 
+      document.getElementById('login-view').style.display  = 'none';
+      document.getElementById('main-view').style.display   = 'block';
+      document.getElementById('user-chip').style.display   = 'flex';
+      document.getElementById('user-label').textContent    = ud.label;
+ 
+      /* admin: mostra painel admin, esconde formulário */
+      if (currentUser.role === 'admin') {
+        document.getElementById('adm-section').style.display  = 'block';
+        document.getElementById('report-section').style.display = 'none';
+      } else {
+        document.getElementById('adm-section').style.display  = 'none';
+        document.getElementById('report-section').style.display = 'block';
+      }
+ 
+      render();
+    }
+ 
+    function logout() {
+      currentUser = null;
+      document.getElementById('login-view').style.display = 'flex';
+      document.getElementById('main-view').style.display  = 'none';
+      document.getElementById('user-chip').style.display  = 'none';
+      document.getElementById('login-pass').value         = '';
+      document.getElementById('login-user').value         = '';
+    }
+ 
+    /* ── SALVAR REPORTE ── */
+    async function salvar() {
+      const numero = document.getElementById('numero').value.trim();
+      const status = document.getElementById('status').value;
+      const whats  = document.getElementById('whats').value;
+ 
+      if (!numero) { showToast('Coloque o número do celular!', true); return; }
+ 
+      const reg = {
+        nome: currentUser.nome,
+        numero,
+        status,
+        whats,
+        ts: new Date().toLocaleString('pt-BR')
+      };
+ 
+      try {
+        /* salva status atual */
+        localStorage.setItem(cKey(currentUser.nome), JSON.stringify(reg));
+ 
+        /* atualiza histórico */
+        let hist = [];
+        try { hist = JSON.parse(localStorage.getItem(hKey()) || '[]'); } catch(e) {}
+        hist.unshift(reg);
+        if (hist.length > 50) hist = hist.slice(0, 50);
+        localStorage.setItem(hKey(), JSON.stringify(hist));
+      } catch(e) {
+        showToast('Erro ao salvar.', true);
+        return;
+      }
+ 
+      document.getElementById('numero').value = '';
+      showToast('Reporte salvo com sucesso!');
+      await render();
+    }
+ 
+    /* ── RENDER ── */
+    async function render() {
+      renderGrid();
+      renderHist();
+      if (currentUser && currentUser.role === 'admin') renderAdm();
+    }
+ 
+    function renderGrid() {
+      const grid = document.getElementById('status-grid');
+      grid.innerHTML = '';
+ 
+      for (const m of MENINAS) {
+        let reg = null;
+        try { reg = JSON.parse(localStorage.getItem(cKey(m))); } catch(e) {}
+ 
+        const card = document.createElement('div');
+        const ini  = m.slice(0, 2).toUpperCase();
+ 
+        if (reg) {
+          const isr = reg.status === 'restringido';
+          card.className = 'girl-card ' + (isr ? 'rest' : 'ok');
+          card.innerHTML = `
+            <div class="girl-avatar">${ini}</div>
+            <div class="girl-name">${m}</div>
+            ${isr
+              ? '<span class="badge b-red">🔴 Restringido</span>'
+              : '<span class="badge b-grn">🟢 Normal</span>'
+            }<br>
+            ${reg.whats === 'business'
+              ? '<span class="badge b-blu">💼 Business</span>'
+              : '<span class="badge b-gold">💬 Pessoal</span>'
+            }
+            <div class="girl-num">${reg.numero}</div>
+            <div class="girl-ts">${reg.ts}</div>
+          `;
+        } else {
+          card.className = 'girl-card';
+          card.innerHTML = `
+            <div class="girl-avatar">${ini}</div>
+            <div class="girl-name">${m}</div>
+            <span class="badge b-gray">Sem reporte</span>
+          `;
+        }
+ 
+        grid.appendChild(card);
+      }
+    }
+ 
+    function renderHist() {
+      const el = document.getElementById('hist-wrap');
+      let hist = [];
+      try { hist = JSON.parse(localStorage.getItem(hKey()) || '[]'); } catch(e) {}
+ 
+      if (!hist.length) {
+        el.innerHTML = '<div class="empty-state">Nenhum reporte ainda.</div>';
+        return;
+      }
+ 
+      el.innerHTML = hist.slice(0, 20).map(r => {
+        const st = r.status === 'restringido'
+          ? '<span class="badge b-red">🔴 Restringido</span>'
+          : '<span class="badge b-grn">🟢 Normal</span>';
+        const wa = r.whats === 'business'
+          ? '<span class="badge b-blu">💼 Business</span>'
+          : '<span class="badge b-gold">💬 Pessoal</span>';
+        return `
+          <div class="hist-row">
+            <span class="hist-name">${r.nome}</span>
+            ${st} ${wa}
+            <span class="hist-num">${r.numero}</span>
+            <span class="hist-ts">${r.ts}</span>
+          </div>
+        `;
+      }).join('');
+    }
+ 
+    function renderAdm() {
+      const el = document.getElementById('adm-list');
+      let rows = '';
+ 
+      for (const m of MENINAS) {
+        let reg = null;
+        try { reg = JSON.parse(localStorage.getItem(cKey(m))); } catch(e) {}
+ 
+        const st = reg
+          ? (reg.status === 'restringido'
+              ? '<span class="badge b-red">🔴 Restringido</span>'
+              : '<span class="badge b-grn">🟢 Normal</span>')
+          : '<span class="badge b-gray">—</span>';
+ 
+        const num = reg ? `<span class="adm-num">${reg.numero}</span>` : '';
+        const wa  = reg
+          ? (reg.whats === 'business'
+              ? '<span class="badge b-blu">💼 Business</span>'
+              : '<span class="badge b-gold">💬 Pessoal</span>')
+          : '';
+ 
+        rows += `
+          <div class="adm-row">
+            <span class="adm-name">${m}</span>
+            ${st} ${wa} ${num}
+            <button class="del-btn" onclick="delEntry('${m}')">
+              <i class="ti ti-trash" style="font-size:13px;"></i> Apagar
+            </button>
+          </div>
+        `;
+      }
+ 
+      el.innerHTML = rows || '<div class="empty-state">Sem dados.</div>';
+    }
+ 
+    /* ── ADMIN ACTIONS ── */
+    function delEntry(nome) {
+      localStorage.removeItem(cKey(nome));
+ 
+      /* remove do histórico também */
+      try {
+        let hist = JSON.parse(localStorage.getItem(hKey()) || '[]');
+        hist = hist.filter(r => r.nome !== nome);
+        localStorage.setItem(hKey(), JSON.stringify(hist));
+      } catch(e) {}
+ 
+      showToast('Reporte de ' + nome + ' apagado.');
+      render();
+    }
+ 
+    function clearAll() {
+      if (!confirm('Apagar todos os dados? Essa ação não pode ser desfeita.')) return;
+      for (const m of MENINAS) localStorage.removeItem(cKey(m));
+      localStorage.removeItem(hKey());
+      showToast('Todos os dados foram apagados.');
+      render();
+    }
+ 
+    /* ── TOAST ── */
+    let toastTimer = null;
+    function showToast(msg, isErr = false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.borderColor = isErr ? '#5A1818' : 'var(--g3)';
+      t.style.color       = isErr ? 'var(--red-txt)' : 'var(--g)';
+      t.style.display     = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
+  </script>
+</body>
+</html>
